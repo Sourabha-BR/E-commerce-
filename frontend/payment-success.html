@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - BazaarLoop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .success-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 1rem;
+            animation: bounce 1s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 60%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            80% { transform: translateY(-10px); }
+        }
+
+        .success-title {
+            font-size: 2.5rem;
+            color: #28a745;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .success-message {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .order-details {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .order-details h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .detail-label {
+            font-weight: 500;
+        }
+
+        .delivery-info {
+            background: #e8f5e8;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #28a745;
+        }
+
+        .delivery-info h4 {
+            color: #28a745;
+            margin-bottom: 0.5rem;
+        }
+
+        .delivery-date {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .delivery-note {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .tracking-info {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #fff3cd;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .tracking-info h4 {
+            color: #856404;
+            margin-bottom: 0.5rem;
+        }
+
+        .tracking-id {
+            font-family: monospace;
+            font-weight: 600;
+            color: #333;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .success-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .success-title {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon">✅</div>
+        <h1 class="success-title">Payment Successful!</h1>
+        <p class="success-message">
+            Thank you for your order! Your payment has been processed successfully and your order has been placed.
+        </p>
+
+        <div class="order-details">
+            <h3>📋 Order Details</h3>
+            <div class="detail-row">
+                <span class="detail-label">Order ID:</span>
+                <span id="order-id">Loading...</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Payment Method:</span>
+                <span id="payment-method">Loading...</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Order Date:</span>
+                <span id="order-date">Loading...</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Total Amount:</span>
+                <span id="total-amount">Loading...</span>
+            </div>
+        </div>
+
+        <div class="delivery-info">
+            <h4>🚚 Delivery Information</h4>
+            <div class="delivery-date" id="delivery-date">Expected delivery: Loading...</div>
+            <div class="delivery-note">
+                Your order will be delivered to your registered address. You'll receive SMS and email updates about your order status.
+            </div>
+        </div>
+
+        <div class="tracking-info">
+            <h4>📦 Track Your Order</h4>
+            <p>Your tracking ID:</p>
+            <div class="tracking-id" id="tracking-id">Loading...</div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+            <a href="#" class="btn btn-outline" id="track-order">Track Order</a>
+            <a href="#" class="btn btn-secondary" id="download-receipt">Download Receipt</a>
+        </div>
+    </div>
+
+    <script>
+        // Get order ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId') || 'ORDER' + Date.now();
+        
+        // Generate delivery date (3-7 days from now)
+        const deliveryDays = Math.floor(Math.random() * 5) + 3; // 3-7 days
+        const deliveryDate = new Date();
+        deliveryDate.setDate(deliveryDate.getDate() + deliveryDays);
+        
+        // Generate tracking ID
+        const trackingId = 'TRK' + Date.now().toString().slice(-8);
+        
+        // Get order data from localStorage (if available)
+        const orderData = JSON.parse(localStorage.getItem('checkoutCart') || '{}');
+        
+        // Update page content
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update order details
+            document.getElementById('order-id').textContent = orderId;
+            document.getElementById('payment-method').textContent = getPaymentMethodFromStorage();
+            document.getElementById('order-date').textContent = new Date().toLocaleDateString('en-IN');
+            document.getElementById('total-amount').textContent = `₹${(orderData.finalTotal || 0).toFixed(2)}`;
+            
+            // Update delivery date
+            document.getElementById('delivery-date').textContent = 
+                `Expected delivery: ${deliveryDate.toLocaleDateString('en-IN', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                })}`;
+            
+            // Update tracking ID
+            document.getElementById('tracking-id').textContent = trackingId;
+            
+            // Setup button events
+            setupButtonEvents();
+            
+            // Clear any remaining cart data
+            setTimeout(() => {
+                localStorage.removeItem('checkoutCart');
+            }, 1000);
+        });
+        
+        function getPaymentMethodFromStorage() {
+            const methods = {
+                'phonepe': 'PhonePe',
+                'googlepay': 'Google Pay',
+                'creditcard': 'Credit Card',
+                'debitcard': 'Debit Card'
+            };
+            
+            // Try to get from URL or localStorage
+            const method = urlParams.get('method') || 'creditcard';
+            return methods[method] || 'Online Payment';
+        }
+        
+        function setupButtonEvents() {
+            // Track order button
+            document.getElementById('track-order').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert(`Track your order with ID: ${orderId}\nTracking ID: ${trackingId}\n\nYou can track your order status in the "My Orders" section.`);
+            });
+            
+            // Download receipt button
+            document.getElementById('download-receipt').addEventListener('click', function(e) {
+                e.preventDefault();
+                generateReceipt();
+            });
+        }
+        
+        function generateReceipt() {
+            // Create a simple receipt (in a real app, this would be a PDF)
+            const receiptContent = `
+                BAZAARLOOP - ORDER RECEIPT
+                ========================
+                
+                Order ID: ${orderId}
+                Date: ${new Date().toLocaleDateString('en-IN')}
+                Payment Method: ${getPaymentMethodFromStorage()}
+                
+                Order Details:
+                ${orderData.cartItems ? orderData.cartItems.map(item => 
+                    `${item.name} x${item.qty} - ₹${(item.price * item.qty).toFixed(2)}`
+                ).join('\n') : 'Items not available'}
+                
+                Subtotal: ₹${(orderData.totalPrice || 0).toFixed(2)}
+                Shipping: ₹${(orderData.shipping || 0).toFixed(2)}
+                Tax: ₹${(orderData.tax || 0).toFixed(2)}
+                Total: ₹${(orderData.finalTotal || 0).toFixed(2)}
+                
+                Delivery Address: 123 Main St, Mumbai, 400001
+                Expected Delivery: ${deliveryDate.toLocaleDateString('en-IN')}
+                Tracking ID: ${trackingId}
+                
+                Thank you for shopping with BazaarLoop!
+            `;
+            
+            // Create and download text file
+            const blob = new Blob([receiptContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `BazaarLoop_Receipt_${orderId}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
